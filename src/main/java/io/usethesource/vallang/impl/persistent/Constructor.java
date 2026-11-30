@@ -19,6 +19,7 @@ import java.util.Objects;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.LoadingCache;
 
@@ -120,7 +121,7 @@ import io.usethesource.vallang.visitors.IValueVisitor;
             return new AbstractDefaultWithKeywordParameters<IConstructor>(this, AbstractSpecialisedImmutableMap.<String,IValue>mapOf()) {
                 @Override
                 protected IConstructor wrap(IConstructor content, io.usethesource.capsule.Map.Immutable<String, IValue> parameters) {
-                    return new ConstructorWithKeywordParametersFacade(content, parameters);
+                    return cached(new ConstructorWithKeywordParametersFacade(content, parameters));
                 }
 
                 @Override
@@ -268,7 +269,7 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         @Override
         public IConstructor set(int index, IValue newArg) {
             switch (index) {
-                case 0: return new Constructor1(constructorType, newArg);
+                case 0: return newConstructor1(constructorType, newArg);
                 default: throw new IndexOutOfBoundsException();
             }
         }
@@ -327,8 +328,8 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         @Override
         public IConstructor set(int index, IValue newArg) {
             switch (index) {
-                case 0: return new Constructor2(constructorType, newArg, arg2);
-                case 1: return new Constructor2(constructorType, arg1, newArg);
+                case 0: return newConstructor2(constructorType, newArg, arg2);
+                case 1: return newConstructor2(constructorType, arg1, newArg);
                 default: throw new IndexOutOfBoundsException();
             }
         }
@@ -391,9 +392,9 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         @Override
         public IConstructor set(int index, IValue newArg) {
             switch (index) {
-                case 0: return new Constructor3(constructorType, newArg, arg2, arg3);
-                case 1: return new Constructor3(constructorType, arg1, newArg, arg3);
-                case 2: return new Constructor3(constructorType, arg1, arg2, newArg);
+                case 0: return newConstructor3(constructorType, newArg, arg2, arg3);
+                case 1: return newConstructor3(constructorType, arg1, newArg, arg3);
+                case 2: return newConstructor3(constructorType, arg1, arg2, newArg);
                 default: throw new IndexOutOfBoundsException();
             }
         }
@@ -460,10 +461,10 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         @Override
         public IConstructor set(int index, IValue newArg) {
             switch (index) {
-                case 0: return new Constructor4(constructorType, newArg, arg2, arg3, arg4);
-                case 1: return new Constructor4(constructorType, arg1, newArg, arg3, arg4);
-                case 2: return new Constructor4(constructorType, arg1, arg2, newArg, arg4);
-                case 3: return new Constructor4(constructorType, arg1, arg2, arg3, newArg);
+                case 0: return newConstructor4(constructorType, newArg, arg2, arg3, arg4);
+                case 1: return newConstructor4(constructorType, arg1, newArg, arg3, arg4);
+                case 2: return newConstructor4(constructorType, arg1, arg2, newArg, arg4);
+                case 3: return newConstructor4(constructorType, arg1, arg2, arg3, newArg);
                 default: throw new IndexOutOfBoundsException();
             }
         }
@@ -534,11 +535,11 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         @Override
         public IConstructor set(int index, IValue newArg) {
             switch (index) {
-                case 0: return new Constructor5(constructorType, newArg, arg2, arg3, arg4, arg5);
-                case 1: return new Constructor5(constructorType, arg1, newArg, arg3, arg4, arg5);
-                case 2: return new Constructor5(constructorType, arg1, arg2, newArg, arg4, arg5);
-                case 3: return new Constructor5(constructorType, arg1, arg2, arg3, newArg, arg5);
-                case 4: return new Constructor5(constructorType, arg1, arg2, arg3, arg4, newArg);
+                case 0: return newConstructor5(constructorType, newArg, arg2, arg3, arg4, arg5);
+                case 1: return newConstructor5(constructorType, arg1, newArg, arg3, arg4, arg5);
+                case 2: return newConstructor5(constructorType, arg1, arg2, newArg, arg4, arg5);
+                case 3: return newConstructor5(constructorType, arg1, arg2, arg3, newArg, arg5);
+                case 4: return newConstructor5(constructorType, arg1, arg2, arg3, arg4, newArg);
                 default: throw new IndexOutOfBoundsException();
             }
         }
@@ -613,12 +614,12 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         @Override
         public IConstructor set(int index, IValue newArg) {
             switch (index) {
-                case 0: return new Constructor6(constructorType, newArg, arg2, arg3, arg4, arg5, arg6);
-                case 1: return new Constructor6(constructorType, arg1, newArg, arg3, arg4, arg5, arg6);
-                case 2: return new Constructor6(constructorType, arg1, arg2, newArg, arg4, arg5, arg6);
-                case 3: return new Constructor6(constructorType, arg1, arg2, arg3, newArg, arg5, arg6);
-                case 4: return new Constructor6(constructorType, arg1, arg2, arg3, arg4, newArg, arg6);
-                case 5: return new Constructor6(constructorType, arg1, arg2, arg3, arg4, arg5, newArg);
+                case 0: return newConstructor6(constructorType, newArg, arg2, arg3, arg4, arg5, arg6);
+                case 1: return newConstructor6(constructorType, arg1, newArg, arg3, arg4, arg5, arg6);
+                case 2: return newConstructor6(constructorType, arg1, arg2, newArg, arg4, arg5, arg6);
+                case 3: return newConstructor6(constructorType, arg1, arg2, arg3, newArg, arg5, arg6);
+                case 4: return newConstructor6(constructorType, arg1, arg2, arg3, arg4, newArg, arg6);
+                case 5: return newConstructor6(constructorType, arg1, arg2, arg3, arg4, arg5, newArg);
                 default: throw new IndexOutOfBoundsException();
             }
         }
@@ -697,13 +698,13 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         @Override
         public IConstructor set(int index, IValue newArg) {
             switch (index) {
-                case 0: return new Constructor7(constructorType, newArg, arg2, arg3, arg4, arg5, arg6, arg7);
-                case 1: return new Constructor7(constructorType, arg1, newArg, arg3, arg4, arg5, arg6, arg7);
-                case 2: return new Constructor7(constructorType, arg1, arg2, newArg, arg4, arg5, arg6, arg7);
-                case 3: return new Constructor7(constructorType, arg1, arg2, arg3, newArg, arg5, arg6, arg7);
-                case 4: return new Constructor7(constructorType, arg1, arg2, arg3, arg4, newArg, arg6, arg7);
-                case 5: return new Constructor7(constructorType, arg1, arg2, arg3, arg4, arg5, newArg, arg7);
-                case 6: return new Constructor7(constructorType, arg1, arg2, arg3, arg4, arg5, arg6, newArg);
+                case 0: return newConstructor7(constructorType, newArg, arg2, arg3, arg4, arg5, arg6, arg7);
+                case 1: return newConstructor7(constructorType, arg1, newArg, arg3, arg4, arg5, arg6, arg7);
+                case 2: return newConstructor7(constructorType, arg1, arg2, newArg, arg4, arg5, arg6, arg7);
+                case 3: return newConstructor7(constructorType, arg1, arg2, arg3, newArg, arg5, arg6, arg7);
+                case 4: return newConstructor7(constructorType, arg1, arg2, arg3, arg4, newArg, arg6, arg7);
+                case 5: return newConstructor7(constructorType, arg1, arg2, arg3, arg4, arg5, newArg, arg7);
+                case 6: return newConstructor7(constructorType, arg1, arg2, arg3, arg4, arg5, arg6, newArg);
                 default: throw new IndexOutOfBoundsException();
             }
         }
@@ -769,7 +770,7 @@ import io.usethesource.vallang.visitors.IValueVisitor;
             IValue[] newChildren = new IValue[children.length];
             System.arraycopy(children, 0, newChildren, 0, children.length);
             newChildren[index] = newArg;
-            return new ConstructorN(constructorType, newChildren);
+            return newConstructorN(constructorType, newChildren);
         }
     }
 
@@ -830,14 +831,14 @@ import io.usethesource.vallang.visitors.IValueVisitor;
 
         switch (children.length) {
             case 0: return nonNull(EMPTY_CONSTRUCTOR_SINGLETONS.get(constructorType));
-            case 1: return new Constructor1(constructorType, children[0]);
-            case 2: return new Constructor2(constructorType, children[0], children[1]);
-            case 3: return new Constructor3(constructorType, children[0], children[1], children[2]);
-            case 4: return new Constructor4(constructorType, children[0], children[1], children[2], children[3]);
-            case 5: return new Constructor5(constructorType, children[0], children[1], children[2], children[3], children[4]);
-            case 6: return new Constructor6(constructorType, children[0], children[1], children[2], children[3], children[4], children[5]);
-            case 7: return new Constructor7(constructorType, children[0], children[1], children[2], children[3], children[4], children[5], children[6]);
-            default: return new ConstructorN(constructorType, children);
+            case 1: return newConstructor1(constructorType, children[0]);
+            case 2: return newConstructor2(constructorType, children[0], children[1]);
+            case 3: return newConstructor3(constructorType, children[0], children[1], children[2]);
+            case 4: return newConstructor4(constructorType, children[0], children[1], children[2], children[3]);
+            case 5: return newConstructor5(constructorType, children[0], children[1], children[2], children[3], children[4]);
+            case 6: return newConstructor6(constructorType, children[0], children[1], children[2], children[3], children[4], children[5]);
+            case 7: return newConstructor7(constructorType, children[0], children[1], children[2], children[3], children[4], children[5], children[6]);
+            default: return newConstructorN(constructorType, children);
         }
     }
     private static <T> T nonNull(@Nullable T value) {
@@ -855,5 +856,142 @@ import io.usethesource.vallang.visitors.IValueVisitor;
         }
 
         return r;
+    }
+
+    private static Cache<IConstructor, CachedConstructor> cache = Caffeine.newBuilder().build();
+
+    private static final boolean USE_CACHE = true;
+
+    private static IConstructor cached(IConstructor c) {
+		if (!USE_CACHE || !c.getType().getAbstractDataType().getName().equals("AType")) {
+            return c;
+        } else {
+            return cache.get(c, CachedConstructor::new);
+        }
+    }
+
+    private static IConstructor newConstructor1(Type constructorType, IValue arg1) {
+        return cached(new Constructor1(constructorType, arg1));
+    }
+
+    private static IConstructor newConstructor2(Type constructorType, IValue arg1, IValue arg2) {
+        return cached(new Constructor2(constructorType, arg1, arg2));
+    }
+
+    private static IConstructor newConstructor3(Type constructorType, IValue arg1, IValue arg2, IValue arg3) {
+        return cached(new Constructor3(constructorType, arg1, arg2, arg3));
+    }
+
+    private static IConstructor newConstructor4(Type constructorType, IValue arg1, IValue arg2, IValue arg3, IValue arg4) {
+        return cached(new Constructor4(constructorType, arg1, arg2, arg3, arg4));
+    }
+
+    private static IConstructor newConstructor5(Type constructorType, IValue arg1, IValue arg2, IValue arg3, IValue arg4, IValue arg5) {
+        return cached(new Constructor5(constructorType, arg1, arg2, arg3, arg4, arg5));
+    }
+
+    private static IConstructor newConstructor6(Type constructorType, IValue arg1, IValue arg2, IValue arg3, IValue arg4, IValue arg5, IValue arg6) {
+        return cached(new Constructor6(constructorType, arg1, arg2, arg3, arg4, arg5, arg6));
+    }
+
+    private static IConstructor newConstructor7(Type constructorType, IValue arg1, IValue arg2, IValue arg3, IValue arg4, IValue arg5, IValue arg6, IValue arg7) {
+        return cached(new Constructor7(constructorType, arg1, arg2, arg3, arg4, arg5, arg6, arg7));
+    }
+
+    private static IConstructor newConstructorN(Type constructorType, IValue[] children) {
+        return cached(new ConstructorN(constructorType, children));
+    }
+
+    private static class CachedConstructor implements IConstructor {
+
+        private final IConstructor c;
+
+        private CachedConstructor(IConstructor c) {
+            this.c = c;
+        }
+
+        // -- Object --
+
+        @Override
+        public boolean equals(Object obj) {
+            return this == obj;
+        }
+
+        // -- IConstructor --
+
+        @Override
+        public IValue get(int i) {
+            return c.get(i);
+        }
+
+        @Override
+        public int arity() {
+            return c.arity();
+        }
+
+        @Override
+        public String getName() {
+            return c.getName();
+        }
+
+        @Override
+        public Iterable<IValue> getChildren() {
+            return c.getChildren();
+        }
+
+        @Override
+        public Iterator<IValue> iterator() {
+            return c.iterator();
+        }
+
+        @Override
+        public INode setChildren(IValue[] childArray) {
+            return c.setChildren(childArray);
+        }
+
+        @Override
+        public Type getType() {
+            return c.getType();
+        }
+
+        @Override
+        public Type getConstructorType() {
+            return c.getConstructorType();
+        }
+
+        @Override
+        public Type getUninstantiatedConstructorType() {
+            return c.getUninstantiatedConstructorType();
+        }
+
+        @Override
+        public IValue get(String label) {
+            return c.get(label);
+        }
+
+        @Override
+        public IConstructor set(String label, IValue newChild) {
+            return c.set(label, newChild);
+        }
+
+        @Override
+        public boolean has(String label) {
+            return c.has(label);
+        }
+
+        @Override
+        public IConstructor set(int index, IValue newChild) {
+            return c.set(index, newChild);
+        }
+
+        @Override
+        public Type getChildrenTypes() {
+            return c.getChildrenTypes();
+        }
+
+        @Override
+        public IWithKeywordParameters<? extends IConstructor> asWithKeywordParameters() {
+            return c.asWithKeywordParameters();
+        }
     }
 }
