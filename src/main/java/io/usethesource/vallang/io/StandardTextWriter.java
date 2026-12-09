@@ -304,8 +304,9 @@ public class StandardTextWriter implements IValueTextWriter {
         private boolean checkIndent(ISet o) {
             if (indent && o.size() > 1) {
                 for (IValue x : o) {
-                    Type type = x.getType();
-                    return indented(type);
+                    if (indented(x.getType())) {
+                        return true;
+                    }
                 }
             }
             return false;
