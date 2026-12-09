@@ -157,7 +157,7 @@ public class StandardTextWriter implements IValueTextWriter {
 
                 while(listIterator.hasNext()){
                     append(',');
-                    if (indent) { indent(); }
+                    indent(indent);
                     listIterator.next().accept(this);
                 }
             }
@@ -263,10 +263,6 @@ public class StandardTextWriter implements IValueTextWriter {
             }
 
             return o;
-        }
-
-        private void indent() throws IOException {
-            indent(indent);
         }
 
         private void indent(boolean indent) throws IOException {
@@ -690,7 +686,7 @@ public class StandardTextWriter implements IValueTextWriter {
                     Iterator<Entry<String,IValue>> kwIt = wkw.getParameters().entrySet().iterator();
                     while (kwIt.hasNext()) {
                         Entry<String, IValue> e = kwIt.next();
-                        indent();
+                        indent(indent);
                         append(e.getKey());
                         append('=');
                         e.getValue().accept(this);
