@@ -368,7 +368,9 @@ public class FunctionType extends DefaultSubtypeOfValue {
         if (keywordParameters != null) {
             i = 0;
             for (Type arg : keywordParameters) {
-                sb.append(", ");
+                if (i > 0 || argumentTypes.getArity() > 0) {
+                    sb.append(", ");
+                }
                 sb.append(arg.toString());
                 if (keywordParameters.hasFieldNames()) {
                     sb.append(" " + keywordParameters.getFieldName(i) + " = ...");

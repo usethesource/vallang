@@ -12,6 +12,7 @@
 
 package io.usethesource.vallang.basic;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -488,6 +489,18 @@ public final class TypeFactorySmokeTest {
         // to call a function with different amounts of parameters
         Type t3 = tf.functionType(tf.integerType(), tf.tupleType(tf.stringType()), tf.tupleEmpty());
         assertTrue(t1.lub(t3).isTop());
+    }
+
+    @ParameterizedTest
+    @ArgumentsSource(ValueProvider.class)
+    public void testFunctionTypeToStringWithKeywordParameters(TypeFactory tf) {
+        Type onlyKeywords = tf.functionType(tf.integerType(), tf.tupleEmpty(),
+                tf.tupleType(new Type[] { tf.stringType(), tf.boolType() }, new String[] { "name", "verbose" }));
+        assertEquals("int (str name = ..., bool verbose = ...)", onlyKeywords.toString());
+
+        Type both = tf.functionType(tf.integerType(), new Type[] { tf.integerType() }, new String[] { "x" },
+                new Type[] { tf.stringType() }, new String[] { "name" });
+        assertEquals("int (int x, str name = ...)", both.toString());
     }
 
     @ParameterizedTest
