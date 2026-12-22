@@ -9,15 +9,18 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.io.StringWriter;
+import java.util.Collections;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ArgumentsSource;
 
 import io.usethesource.vallang.GivenValue;
 import io.usethesource.vallang.IConstructor;
+import io.usethesource.vallang.INode;
 import io.usethesource.vallang.ISet;
 import io.usethesource.vallang.ISourceLocation;
 import io.usethesource.vallang.IString;
+import io.usethesource.vallang.IValue;
 import io.usethesource.vallang.IValueFactory;
 import io.usethesource.vallang.ValueProvider;
 import io.usethesource.vallang.io.StandardTextReader;
@@ -64,6 +67,29 @@ public class RegressionTests {
         IConstructor cons2 = vf.constructor(cons).asWithKeywordParameters().setParameter("name", vf.string("jurgen"));
 
         assertFalse(cons1.equals(cons2));
+    }
+
+    @ParameterizedTest @ArgumentsSource(ValueProvider.class)
+    void keywordFieldNamesWithDashesAreEscaped(IValueFactory vf, TypeFactory tf, TypeStore store) throws IOException {
+        // rascal#1786: `\hello-bye(\what-if=1)` was printed as `\hello-bye(what-if=1)`, which does not parse
+        Type X = tf.abstractDataType(store, "X");
+        Type cons = tf.constructor(store, X, "hello-bye");
+        store.declareKeywordParameter(X, "what-if", tf.integerType());
+
+        IConstructor constructor = vf.constructor(cons).asWithKeywordParameters().setParameter("what-if", vf.integer(1));
+        INode node = vf.node("f", new IValue[0], Collections.singletonMap("what-if", vf.integer(1)));
+
+        assertEquals("\\hello-bye(\\what-if=1)", writeValue(constructor));
+        assertEquals("\"f\"(\\what-if=1)", writeValue(node));
+
+        assertEquals(constructor, new StandardTextReader().read(vf, store, X, new StringReader(writeValue(constructor))));
+        assertEquals(node, new StandardTextReader().read(vf, store, tf.nodeType(), new StringReader(writeValue(node))));
+    }
+
+    private static String writeValue(IValue value) throws IOException {
+        StringWriter target = new StringWriter();
+        new StandardTextWriter(false).write(value, target);
+        return target.toString();
     }
 
     private IString readString(IValueFactory valueFactory, TypeStore typeStore, String s) throws IOException {
