@@ -199,6 +199,14 @@ public class StandardTextWriter implements IValueTextWriter {
             return o;
         }
 
+        private void appendKeywordName(String name) throws IOException {
+            // a name with a dash must be escaped, as constructor names are, to be read back
+            if (name.indexOf('-') != -1) {
+                append('\\');
+            }
+            append(name);
+        }
+
         @Override
         public IValue visitConstructor(IConstructor o) throws IOException {
             String name = o.getName();
@@ -240,7 +248,7 @@ public class StandardTextWriter implements IValueTextWriter {
                     while (iterator.hasNext()) {
                         Entry<String,IValue> e = iterator.next();
 
-                        append(e.getKey());
+                        appendKeywordName(e.getKey());
                         append('=');
                         e.getValue().accept(this);
 
@@ -690,7 +698,7 @@ public class StandardTextWriter implements IValueTextWriter {
                     while (kwIt.hasNext()) {
                         Entry<String, IValue> e = kwIt.next();
                         indent();
-                        append(e.getKey());
+                        appendKeywordName(e.getKey());
                         append('=');
                         e.getValue().accept(this);
 
